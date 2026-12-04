@@ -1,0 +1,64 @@
+name: Crear APK de ODOS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: |
+          npm install
+          pip install pillow numpy scipy
+
+      - name: Preparar logo y banner
+        run: python tools/prepare_assets.py web
+
+      - name: Crear proyecto Android
+        run: |
+          npx cap add android
+          python tools/prepare_assets.py android
+          npx cap sync android
+
+      - name: Compilar APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Renombrar APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk ODOS.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ODOS-apk
+          path: ODOS.apk
+
+      - name: Publicar en Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v1.${{ github.run_number }}" ODOS.apk \
+            --title "ODOS v1.${{ github.run_number }}" \
+            --notes "APK listo para instalar en Android."
