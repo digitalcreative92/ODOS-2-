@@ -1,0 +1,6 @@
+{
+  "appId": "com.odos.app",
+  "appName": "ODOS",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}

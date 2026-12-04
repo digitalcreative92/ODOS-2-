@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f4b"><meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ODOS">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="icon" href="assets/icon-192.png">
+<title>ODOS</title>
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="lib/jspdf.plugin.autotable.min.js"></script>
+<style>
+:root{--bg:#fff;--inp:#f3f6fb;--card:#fff;--tx:#0b1f4b;--mu:#4d5b78;--bd:#d5ddec;--c:#0a9bef;--s:#d9f0fd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+.e0{--c:#0b1f4b;--s:#e8edf7}.e1{--c:#f5c400;--s:#fff4c2}.e2{--c:#2db43c;--s:#dff5e2}.e3{--c:#0a9bef;--s:#d9f0fd}
+header{display:flex;align-items:center;gap:12px;padding:10px 14px;background:linear-gradient(90deg,#fff4c2,#dff5e2,#d9f0fd);color:#0b1f4b}
+header img{height:52px;width:52px;object-fit:contain}h1{font-size:20px;margin:0}header p{margin:2px 0 0;font-size:13px;opacity:.8}
+nav{display:flex;gap:6px;padding:8px 10px;overflow-x:auto;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+button,select,input,textarea{font:inherit}
+nav button,.stg button{flex:1;white-space:nowrap;padding:9px 12px;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+nav button.on{background:#0b1f4b;color:#fff}
+.stg{display:flex;gap:6px;margin:10px 0}.stg button{border:2px solid var(--c);background:var(--s);color:#0b1f4b}.stg button.on{background:var(--c);font-weight:700}.stg button.e0.on{color:#fff}
+main{padding:4px 12px 20px;max-width:900px;margin:auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin:10px 0;box-shadow:0 1px 4px rgba(11,31,75,.08)}
+.cq{background:#0b1f4b;color:#fff;margin:-12px -12px 10px;padding:9px 12px;border-radius:13px 13px 0 0;font-weight:700}
+.yr{display:flex;align-items:center;gap:10px;margin:24px 0 4px;font-size:20px;font-weight:800;color:#0b1f4b}.yr:after{content:"";flex:1;height:3px;border-radius:3px;background:linear-gradient(90deg,#f5c400,#2db43c,#0a9bef)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.row>*{flex:1;min-width:130px}
+label{display:block;font-size:12px;color:var(--mu)}label input{margin-top:2px}
+input,select,textarea{padding:9px;border:1px solid var(--bd);border-radius:9px;background:var(--inp);color:var(--tx);width:100%;box-sizing:border-box}
+button.pri{background:#0b1f4b;color:#fff;border:0;border-radius:9px;padding:10px 14px}
+button.sec2{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:9px;padding:10px 14px}
+button.wa,a.wa{background:#1fa855;color:#fff;border:0;border-radius:9px;padding:10px 14px;text-decoration:none;text-align:center;display:inline-block;box-sizing:border-box}
+button.lnk{background:none;border:0;color:#0a6fc2;text-decoration:underline;padding:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chips span{background:var(--inp);border:1px solid var(--bd);border-radius:8px;padding:3px 8px;font-size:12px}
+.chips b{color:var(--tx)}small,.mu{color:var(--mu)}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}
+th,td{padding:4px 6px;border-bottom:1px solid var(--bd);text-align:center}
+thead th{background:var(--c);color:#0b1f4b}
+tbody th{text-align:left;font-weight:500;min-width:140px;max-width:170px}
+th:first-child{position:sticky;left:0;background:var(--card);z-index:1}thead th:first-child{background:var(--c)}
+td input{width:52px;padding:5px 2px;text-align:center;font-size:14px}
+.sec td{background:var(--s);color:#0b1f4b;font-weight:700;text-align:left;font-size:12px;letter-spacing:.04em}
+.t{font-weight:700}canvas{width:100%;border-radius:12px;border:1px solid var(--bd);background:#fff}
+.up{color:#1a8f2c;font-weight:700}.dn{color:#d23b3b;font-weight:700}
+#act{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;padding:0 16px 14px;padding-top:60vh;text-align:center;background:#fff url(assets/banner.png) center top/cover no-repeat;color:#0b1f4b;box-sizing:border-box}
+#act .pn{width:100%;max-width:420px;background:rgba(255,255,255,.92);border-radius:16px;padding:10px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 2px 12px rgba(11,31,75,.15)}
+#act h1{font-size:18px}#act p{margin:0;max-width:340px;font-size:12.5px}
+#act input{max-width:220px;text-align:center;font-size:22px;letter-spacing:.3em;background:#fff;color:#0b1f4b}
+#act .ft{padding:2px;font-size:11px;line-height:1.35}#act .ft br{display:none}#act #lerr{min-height:0}#act button.lnk{padding:2px}
+#lerr{color:#c0262d;font-size:13px;min-height:16px}
+.ft{text-align:center;font-size:12px;padding:14px;color:var(--mu);line-height:1.55}.ft a{color:#0a6fc2}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#0b1f4b;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;z-index:60;max-width:90%;text-align:center}
+#mdl{position:fixed;inset:0;background:rgba(11,31,75,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:760px;max-height:92vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px)}
+.mh{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--bd);font-size:16px}
+.mh button{background:none;border:0;font-size:20px;color:var(--tx);padding:2px 8px}
+#mb{padding:10px 14px;overflow:auto;flex:1}
+#mf{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--bd);flex-wrap:wrap}#mf>*{flex:1;min-width:120px}
+.pvn{font-size:12px;color:var(--mu);margin:4px 0 8px}
+.pv{border:1px solid var(--bd);border-radius:10px;padding:10px;background:#fff}
+.pv table{min-width:420px;font-size:11px}.pv h4{margin:14px 0 6px;padding:4px 10px;border-radius:8px;background:var(--c);color:#0b1f4b}
+.pvh{display:flex;gap:10px;align-items:center;margin-bottom:6px}.pvh img{height:44px;width:44px;object-fit:contain}
+.cim{width:100%;border:1px solid var(--bd);border-radius:8px;margin:0 0 8px;display:block}
+.doc{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--bd)}
+.doc>div:first-child{flex:1;min-width:180px;word-break:break-all}.doc button{padding:7px 10px}
+.bdg{display:inline-block;background:var(--s);border-radius:6px;padding:0 6px;font-size:11px;color:var(--tx)}
+</style></head><body>
+
+<div id="act" hidden><div class="pn">
+  <h1>Activar aplicación</h1>
+  <p class="mu">Código de 6 dígitos · activación permanente, una sola vez.</p>
+  <input id="code" inputmode="numeric" maxlength="6" placeholder="······" autocomplete="off">
+  <button class="pri" id="go">Activar</button><b id="lerr"></b>
+  <button class="lnk" id="req">Solicitar nuevo código</button>
+  <div class="ft"></div>
+</div></div>
+
+<div id="app" hidden>
+<header><img src="assets/icon.png" alt="ODOS"><div><h1>ODOS</h1><p>Evaluación del proceso</p></div></header>
+<nav id="nav"><button data-v="list" class="on">Cuatrimestres</button><button data-v="cap">Captura</button><button data-v="cmp">Comparar</button><button data-v="docs">Descargas</button><button data-v="con">Contacto</button></nav>
+<main>
+<section id="v-list"><div class="card"><b>Nuevo cuatrimestre</b><div class="row"><select id="nq"></select><select id="ny"></select><button class="pri" id="add">Crear</button></div></div><div id="lst"></div></section>
+
+<section id="v-cap" hidden>
+  <div class="card"><div class="cq" id="cban"></div><small id="cmod"></small>
+    <div class="row"><select id="csel"></select></div>
+    <div class="row"><select id="mq"></select><select id="my"></select></div>
+    <div class="row"><label>Pastor<input data-m="pastor"></label><label>Presbiterio<input data-m="pres"></label></div>
+    <div class="row"><label>Distrito<input data-m="dist"></label><label>Nombre de la iglesia<input data-m="col"></label></div>
+  </div>
+  <div class="stg" id="stg"></div><div class="tw" id="tw"></div>
+  <div class="row"><button class="pri" id="pdfc">Vista previa y descargar PDF</button></div>
+  <p class="mu"><small>Total = suma de semanas. Prom. = total ÷ semanas con dato. Todo se guarda solo en tu dispositivo.</small></p>
+</section>
+
+<section id="v-cmp" hidden>
+  <div class="card" id="cwrap"><div class="row"><div><small>Anterior</small><select id="ca"></select></div><div><small>Actual</small><select id="cb"></select></div></div>
+    <div class="stg" id="cstg"></div><select id="csec"></select></div>
+  <div id="cbox"><canvas id="cv"></canvas><div class="tw" style="margin-top:10px"><table id="ctab"></table></div>
+    <div class="row"><button class="pri" id="pdfk">Vista previa y descargar comparativo</button></div></div>
+  <p id="cmsg" class="mu" hidden>Necesitas al menos 2 cuatrimestres guardados para comparar.</p>
+</section>
+
+<section id="v-docs" hidden>
+  <div class="card"><b>Descargas y documentos guardados</b><p class="mu">Cada documento guardado o descargado queda registrado con día, fecha y hora.</p><div id="dlist"></div></div>
+  <div class="card"><b>Respaldo de datos</b><p class="mu">Tus cuatrimestres se guardan en este dispositivo y la app mantiene una copia automática. Descarga un respaldo de vez en cuando.</p>
+    <div class="row"><button class="sec2" id="bx">Descargar respaldo</button><button class="sec2" id="bi">Restaurar respaldo</button><button class="sec2" id="ba">Restaurar copia automática</button><input type="file" id="bf" accept=".json" hidden></div></div>
+</section>
+
+<section id="v-con" hidden>
+  <div class="card"><b>Contacto</b><p class="mu">Oscar Roberto Osorio Garcia</p>
+    <div class="row"><a class="wa" id="wal" target="_blank" rel="noopener">WhatsApp 937 169 4092</a><a class="sec2" id="mal" style="text-decoration:none;text-align:center;border:1px solid var(--bd);border-radius:9px;padding:10px 14px;color:var(--tx)">Correo</a></div>
+    <div class="row"><button class="sec2" id="nc">Solicitar nuevo código</button></div></div>
+  <div class="card"><b>Sugerencias y mensajes</b>
+    <select id="ct" style="margin-top:8px"><option>Sugerencia</option><option>Reportar un problema</option><option>Solicitar nuevo código</option></select>
+    <div class="row"><input id="cn" placeholder="Tu nombre / iglesia"></div><div class="row"><textarea id="cm" rows="4" placeholder="Mensaje"></textarea></div>
+    <div class="row"><button class="wa" id="cw">Enviar por WhatsApp</button><button class="pri" id="cs">Enviar por correo</button></div></div>
+  <div class="card"><b>Activación</b><p class="mu" id="ainfo"></p></div>
+</section>
+</main><div class="ft"></div></div>
+
+<div id="mdl" hidden><div class="sheet"><div class="mh"><b id="mt"></b><button id="mx" aria-label="Cerrar">✕</button></div><div id="mb"></div><div id="mf"></div></div></div>
+<div id="toast" hidden></div>
+
+<script>
+"use strict";
+const MAIL="Digitalcreative92@gmail.com",WA="529371694092",WAT="937 169 4092",SALT="ODOS:";
+const HS={"m": "83bbffcd30d4bb02c63047e8e525b20d09925275d7d347f0ed54a5babeb3bd40", "c": ["ad8850749b0d2672b68fcb36654c76f0c2f52f065e9804a45d9fb6e1b6b0252d", "5b646a837cb928904c149542c20d16170ea58b5c339a29f4a689091ea876ede6", "8c9ec7633f27784bb9afedb3df7841a352627b95b24907f6555f3c8871a6e985", "631fb1f47d4f848d4d75c58940efc61f09d4528c2226a535c81f702b1c46c702", "e7660e3267dc107103014701a5725a91a50305cf519e1c4bd30e9c939b02044f", "62942cf1fb08a5bd1720029f6d781553b2f1d6ad68fad447e5017a05d926735e", "cf37562ce9b82386912e190ca69bc403cf18737f099b4ccc65bedd13aea93fb3", "073f957ce595530c4ba9530bc1a5f548335a675bd7863474fcf60b06303a8fa7", "ded2a355eb937d35758591c52b7e0e38e0c31de585448aaca239697ce9440e37", "d45e2eb3593fa0f400c1ade9e44a5a09d11dae64b491f870031d66ed5c11d8e0", "f1dac9403cccb3a20b857436348ac2c166ee2da5abe63ac0822c9e94428d793b", "7b85fc17eb9cdfca535996a1cf29ccb3fa73d73999fe0c648bacaecdeac3fef9", "86e0c9734e121711798422f1a4b4f5325c87a20f7f7c4288ded550e77c433afc", "3a63a91ee753867ef0fefdbd3cf327830e7dc6b9908144abe0d6708ed66505c1", "8a8aeb7389301ca54a8b5c35f68b20c1ebef68b95e3f62a1a42932faca741499", "63a93d417a609dcb5532213d885dda15e19e0c0769eecc3e4663207357d1b2cc", "848db22129dd24343598dec77841fb316a179fc588bd3c54d9fa1409fd9a1d86", "09abf6c2d7669c6c25856ed573ebabdb8c74dc4605ca2bf6e663d4de6b837e3b", "5dec84f1fbcd6797d626742f0c38017c19e7af6bc0aa64675916898e1dde3d70", "62fa5aecaf0aba17f30ef3e19759ddadddbadb1d7a1e3afbf8a715a56cfb9653", "7dd52c216d63659a537c844ac0cfaee6ac9b16d8be31a4fcb78e2d5073c1eb21", "4f3479610e9cb4584b618c71608018368018ae32ab89906d4982bb862ff00ae5", "fe438d9b934bcb817100999187f4bd1213af5e5add592a9057e0ac2685a7849c", "98f3e009b594d8f4f6cac1ce54aa68735b1c9c09349a1d69befb05781a123217", "c599296c3c583eff844c8e5b3dff18d38360503cff6769407ec15b40265bc070", "57b2e6eb3d9897a2c4ca6de66efbd0e16cf66508b4adef67ff6c576a573dff0f", "d86d1ee7856abc691cf3d5896e5fb323d0f2dfa6a4935ea7222c1b1ccc827c57", "c1efdc82aaca89d0bbd03ad6c94619b4653ce46bc95982648504e7e3ae36105c", "c77f34060c6ea01383a838ede8fbb885cfb8a05b83bb2133b292f9c47b7380db", "cb8737fba51762a86d72d4fad8990565eb0447b54969fe5a47817ae1df26e8e3", "e4291ed6ccb07126f219f0ec5f7131088b072cd926c0f78589bb31de8bdb1293", "b8dd21168fe7dbd9c7c7b50f2049198e3e5ae59cf34e246edf7d5a4af746f98f", "8b15427eab18140d0a6e41f4077995e0094fd0c20af38e00d707e3f02cb88c3e", "1967506d225bd9dbaaa7cb0f42faec3472e437b3845d5b768c05cfe09975689a", "4d625e776dfec5a10e3b831b607c65b49a119410580c939e05e4077365946a4e", "7b8eea76c16e2de6abaa6250e8a77543733b3aa6a899dd660ef14fb5c17124fa", "c3c308cf4a01e45662f0d19da3f1315af7de20efead1e4839a9cf55de2896ac8", "b80a560babea1abd2a41ba3399a9084c1ca4f4b76441d6fb7a97420e78bdd251", "300ac7d54db48f490c5cc79fa67ef3762c18579f7608ed97d58abeb584688b92", "3d622c380ef03a88e216fe40d766d64f9df1bdb06eeef64fb1b81616f80108eb", "9d1e6eb8305795d0ef3730a41ed3df6eb6838348a78aacfda96c8f6526a76ec7", "908825b7168d637a16ac7a7db8dfa5617b996ab5a56a6f3f31fa670e43fbf4a4", "bfa3b9987971674f56fceeda69cabd9b7a0b7c8fe5705c5ac8613c40cf44e0a0", "3b5966d9b315358e8680d28e9fe255b9e505c67655019f7613ad671d0ad24c45", "92e2838984e58b1f83bab25eff66b8f4766177469f28fd1a461833c6c63960a3", "290a35caff824f84ac8d260eae7b120e12672e5796872e65bf156190ff2d6db0", "7f48381dcf8c78fa63ede0ba05def823d578ae0089936d0b48893d8ac44ef48b", "312255b68a80cc6d168582df1aa7f4d43762fba20d8b5ddb71c0fd293731dccb", "73f2783d0054a9569875970244070b9d7bffd7f11499c79a7d24533aabec46d7", "c8f6048a184e573572b096d96d6e6d0169036b443444d4cf0f5bd1a3e844926e", "3309a9ede157cd84e895573deb675d5591a435820fc0a399c5d880b6506320d0", "e85ddfbdc5d731b963d2f2bb02ad1aa5f927f00b8e117eb895f111d8a014b33f", "893856996e6281a81b265bf197f022bca39a20b683590d558a5f69a40f30027e", "c9fbbc25eba25abe05d3099b230a75b21f22ac0e8c15f81201ae5b91a67bc3eb", "f9b54a22278aed952aa9279e92a1e64b0b40dd59263a51a6a548f50de1ff9edb", "b0a1fa8573c66bb9dd0b9d2fa8a443b87e522cd76bdc39ff117d623011d195aa", "9a831881927b257cfaf83b857d25c1d2d1e4b359b93ae96d4093365a4783b786", "6303e32a07ab0d31a75a671120a757c99dcaf487cfab2b2988a483d366c6616b", "567af14bf90c8bd0cce11d9ce2a8721a34b274042eb3b5e136f939da68b6e24f", "5212f41b0421c25e4ae5033e60e4ff4b04f16eef97fa42e056d59a0323939a7a", "301c2ec8ad6d381486d02bf3c516f51e319db233bb7b67caa3bb1ce39ccf2de6", "ac31785061da09e98af7dc2c99651cc62209e930fd426dc73499cc1826e054bc", "f7f790c9eb3bcef41ed1e8cf719f2fd4e405bc4887b29d839de8a5d7a4d3bea0", "d60b8a6765ce74cc533763d0e82d39f365379f33f5741ae78016616c80b62951", "eeb8d2e6088e8d408ed562bae4d2789fc6dc20a682452896f73837e840a0cc48", "6d847d80927c59bb632c02ebc6b00849404dc85d61dbfc9ccbd09c2f12cf7df5", "1bbeaa0cb209739b1f6bf25b5b3e1c6d0f547196f7d2705c3df5d13c270b26b5", "db3fa76ec6db699d4fb733e14a3657203a8e0cbfa710e8ddd625ebb41bd8363d", "a40b6d093a0026abf7f01fefb9cb5e6920d7afb2e07718ca73923b5bd2364e02", "419109da860e41f170c4368564c716f9b0a5f2d5275125f5ba53cafeeee32da4", "66935e6e8784009dec238a5b162d1e0f8dc11af1c81861fc82190d8b53cf13f2", "3475c24b7555ea470fb48e65fe420788802b44d2d2f28008b2d62abaffd1fe1c", "63cb62e15b5e446ce3357f4e31d2a8c15843099c96b52f349e48420ec90f8480", "41586bb4aabf7dfc679aab2cfc5f284101d57365819197c7ec534ce349463ab4", "c97d6a792df542b98a5f96a70890e10b9816ab5978f40735866516a936ec85bb", "700c8076f6da627cc1225e3e5817c9de165e4817cf6372204c09bd315174c227", "20158f39e1b9120c77042a718aa0e3cdfd632dfb6738565903c8a85e446c866a", "eb2ce7e482bef6850426a0171016b5bda87e259507708d2419076e11f4f52ec3", "134e5351941089675aef0e38d57ad0e15e2ee1a084083fc7c2248e734029756a", "2367ddf5e303995e55253edd3d085cc86ece9bcc906482dce8da62af7aef54eb", "c89c53194dd869d9a25168687581f5049be7f81567cec9994cf3f4000213bcdc", "c223d71299e35a94acab74a92b333a45321df80d1a783c7a81c7b267e4291942", "c5d91a6883349f722d17cb2f0c734775202337e59b2610b337664990b8349c74", "086e88465b17bb543f3f2e9e3efec32704130afb82da063b445f28c0c27d8982", "2a766db44234e27aa6784043d395abfec3c02988b5849d2fe8e19a9eb687f913", "d9f429ddc151b3ccfc88aad6b7eeca88e4447b79dccea5390add516547d1fb3d", "c32f54718379d11ce08c9dcc5d3f79aac34400e7ed0f61c017539a5610710822", "db8dc01e123c3099b4051e70dd126ee6b8f5cb93365d6d4b11cbfe73f1723078", "6fa6fee446dc60dc3dcc47e7597943d64f47b1b319ff6660866b30485f6496d4", "676b32690bfbec5f80d42e83259eb31096f356a76d9a45e4bbb38b54bba0c0ef", "5cca3e5a2ac4d773f91c8d611e35408ad87ec3a979508c64e0203cacadb36076", "f98cf878a5b8b3b9b5b44dba00183d205280b3d14bccc7cafaf941ba39d88e33", "1dd8c1c323a1a9d3059d0eef8bc433d59e7256fd8d2e0a39652544aa770109a0", "7b95f7b7a083e4e97e55632ab3378fe3286c7a3fb0842d0ffb3c80c691cb30b0", "a761ba23074c7f87ff821946c739019470b28a4b375857dc6332396cecd3a608", "f09684504fa8707db46284616a01f5e9f43e2da2d8583ae39710c5c203579d90", "14d2a394101265dca42fb67462422053f263cf7f45147fb8c11cf982ccbc79d9", "5ee5d7a2e42555159d78fd21b0ae164b510197e68dec27fe220d68eaeba9af83", "b588939dc0945c011fd58ce8109e3a9691ebf1b6e887aa020b988545c3f7fdef", "40b79db2fd164a7e0a31e38aa640f7e412142fbf79205dd15a83d937b236fd81"]};
+const SEC=[["MEP",["Total de Miembros","M. Involucrados","Total de Células"]],["PLANEACIÓN",["H. Baut. Planeación","H. Faltaron Planeación"]],["REUNIÓN DE ALCANCE",["H. Baut. Alcance","Amigos Alcance","Niños","Privilegios","Restauración","Ofrendas Alcance"]],["CULTO INSPIRADOR",["Hermanos bautizados a la iglesia","Amigos a la iglesia","Niños a la iglesia"]],["ESPIRITUALIDAD FERVIENTE",["Oración del Pastor","Lectura Bíblica del Pastor","Ayuno del Pastor","Oración del Grupo","Lectura Bíblica del Grupo","Ayuno del Grupo"]],["PROCESO ACTUAL",["Amigos anotados","Ganar","Consolidar","Discipular"]],["TRABAJO DE CAMPO",["Padres o madres espirituales","Hijos espirituales","Evangelismo personal","Evento de restauración","Evento levántate","Consolidación personal","Evento únete","Discipulado personal","Evento de lanzamiento"]],["ESCUELAS",["ECO 1","ECO 2","ECO 3","Escuela de ministerios","DNA"]]];
+const ROWS=[];SEC.forEach((s,i)=>s[1].forEach(l=>ROWS.push({s:i,l})));
+const NW={1:6,2:5,3:5},COL={1:["#f5c400","#fff4c2"],2:["#2db43c","#dff5e2"],3:["#0a9bef","#d9f0fd"]};
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>typeof v=="number",sum=a=>a.reduce((t,v)=>t+(num(v)?v:0),0),cnt=a=>a.filter(num).length,avg=a=>cnt(a)?sum(a)/cnt(a):0,f=n=>Math.round(n*100)/100;
+const QN=["1.er","2.º","3.er"],qn=(q,y)=>`${QN[q-1]} Cuatrimestre ${y}`;
+const P2=n=>String(n).padStart(2,"0");
+const DIAS=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const fmt=t=>{const d=new Date(t);return `${DIAS[d.getDay()]} ${P2(d.getDate())}/${P2(d.getMonth()+1)}/${d.getFullYear()} · ${P2(d.getHours())}:${P2(d.getMinutes())} h`};
+const fs=t=>{const d=new Date(t);return `${d.getFullYear()}-${P2(d.getMonth()+1)}-${P2(d.getDate())}_${P2(d.getHours())}-${P2(d.getMinutes())}`};
+const slug=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^\w]+/g,"_").replace(/^_|_$/g,"");
+const lget=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lset=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const NAT=()=>window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform();
+function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3200)}
+function openExt(u){if(u.startsWith("mailto:")){location.href=u;return}const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
+const waURL=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`,mailURL=(s,b)=>`mailto:${MAIL}?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b)}`;
+const FOOT=`App por: <b>Oscar Roberto Osorio Garcia</b><br> Contacto: <a href="mailto:${MAIL}">${MAIL}</a> · <a href="https://wa.me/${WA}" target="_blank" rel="noopener">WhatsApp ${WAT}</a>`;
+document.querySelectorAll(".ft").forEach(e=>e.innerHTML=FOOT);
+$("wal").href=`https://wa.me/${WA}`;$("mal").href=`mailto:${MAIL}`;
+
+/* ---------- almacenamiento seguro (localStorage + copia + IndexedDB) ---------- */
+const idb=(()=>{let p;const open=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open("odos",1);r.onupgradeneeded=()=>{r.result.createObjectStore("docs",{keyPath:"id"});r.result.createObjectStore("meta")};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+ const tx=async(s,m,fn)=>{const d=await open();return new Promise((res,rej)=>{const t=d.transaction(s,m),q=fn(t.objectStore(s));t.oncomplete=()=>res(q&&q.result);t.onerror=t.onabort=()=>rej(t.error)})};
+ return{get:(s,k)=>tx(s,"readonly",o=>o.get(k)),put:(s,v,k)=>tx(s,"readwrite",o=>k===undefined?o.put(v):o.put(v,k)),all:s=>tx(s,"readonly",o=>o.getAll()),del:(s,k)=>tx(s,"readwrite",o=>o.delete(k))}})();
+const K="odos_db",KB="odos_db_bak";
+let DB=null,st=1,cst=1,ca=null,cb=null,cur="list",lastBak=0;
+function fixC(c){c=c&&typeof c=="object"?c:{};c.id=c.id||"c"+Date.now()+Math.random().toString(36).slice(2,6);
+ if(!c.q){const m=/(\d).*?(\d{4})/.exec(c.name||"");c.q=m?+m[1]:1;c.y=m?+m[2]:new Date().getFullYear()}
+ c.q=Math.min(3,Math.max(1,+c.q||1));c.y=+c.y||new Date().getFullYear();c.name=qn(c.q,c.y);
+ ["pastor","pres","dist","col"].forEach(k=>c[k]=String(c[k]??""));c.mod=+c.mod||0;
+ const d={};for(const k of[1,2,3])d[k]=ROWS.map((_,i)=>Array.from({length:NW[k]},(_,w)=>{const v=c.d&&c.d[k]&&c.d[k][i]&&c.d[k][i][w];return num(v)&&isFinite(v)?v:null}));c.d=d;return c}
+const parseDB=s=>{try{const j=JSON.parse(s);if(j&&Array.isArray(j.list)&&j.list.length){j.list=j.list.map(fixC);return j}}catch(e){}return null};
+function mkc(q,y){const p=DB&&DB.list[DB.list.length-1]||{};return fixC({q,y,pastor:p.pastor,pres:p.pres,dist:p.dist,col:p.col})}
+function norm(){DB.list.forEach(c=>c.name=qn(c.q,c.y));DB.list.sort((a,b)=>a.y-b.y||a.q-b.q)}
+const cc=()=>DB.list.find(c=>c.id==DB.cur)||DB.list[DB.list.length-1];
+function save(touch,force){try{if(touch){const c=cc();if(c)c.mod=Date.now()}const s=JSON.stringify(DB);localStorage.setItem(K,s);const n=Date.now();if(force||n-lastBak>30000){lastBak=n;localStorage.setItem(KB,s);idb.put("meta",s,"db").catch(()=>{})}}catch(e){toast("No se pudo guardar. Descarga un respaldo.")}}
+addEventListener("pagehide",()=>DB&&save(false,true));document.addEventListener("visibilitychange",()=>{if(document.hidden&&DB)save(false,true)});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+function merge(j){let n=0;j.list.forEach(c=>{const x=DB.list.find(y=>y.id==c.id);if(!x){DB.list.push(c);n++}else if((c.mod||0)>(x.mod||0)){Object.assign(x,c);n++}});norm();save(false,true);return n}
+
+/* ---------- activación (permanente, una vez por dispositivo, sin servidor) ---------- */
+async function H(c){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(SALT+c));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+const okH=h=>h==HS.m||HS.c.includes(h);
+const devId=()=>{let d=lget("odos_dev");if(!d){d="ODOS-"+Math.random().toString(36).slice(2,8).toUpperCase();lset("odos_dev",d)}return d};
+let fails=0,lock=0;
+$("go").onclick=async()=>{if(Date.now()<lock){$("lerr").textContent="Espera unos segundos e intenta de nuevo.";return}
+ const c=$("code").value.trim();if(!/^\d{6}$/.test(c)){$("lerr").textContent="Escribe los 6 dígitos del código.";return}
+ const h=await H(c);if(okH(h)){const a=JSON.stringify({h,ts:Date.now(),dev:devId()});lset("odos_act",a);idb.put("meta",a,"act").catch(()=>{});enter()}
+ else{fails++;$("lerr").textContent="Código no válido.";if(fails>=5){lock=Date.now()+30000;fails=0}}};
+$("code").onkeydown=e=>{if(e.key=="Enter")$("go").click()};
+async function readAct(){let a=lget("odos_act");if(!a){try{a=await idb.get("meta","act");if(a)lset("odos_act",a)}catch(e){}}try{const j=JSON.parse(a);return j&&okH(j.h)?j:null}catch(e){return null}}
+
+/* ---------- modales y retroceso dinámico ---------- */
+const MDL={open:false};
+function showM(t,html,btns){$("mt").textContent=t;$("mb").innerHTML=html;$("mb").onclick=null;$("mf").innerHTML="";
+ btns.forEach(([l,c,fn])=>{const b=document.createElement("button");b.className=c;b.textContent=l;b.onclick=fn;$("mf").appendChild(b)});
+ if(!MDL.open){try{history.pushState({m:1},"","#m")}catch(e){}MDL.open=true}$("mdl").hidden=false;$("mb").scrollTop=0}
+function hideM(){$("mdl").hidden=true;MDL.open=false}
+function closeM(){if(!MDL.open)return;if(history.state&&history.state.m)history.back();else hideM()}
+$("mx").onclick=closeM;$("mdl").onclick=e=>{if(e.target==$("mdl"))closeM()};
+addEventListener("popstate",e=>{if(MDL.open){hideM();return}const v=e.state&&e.state.v;if(v&&v!==cur&&!$("app").hidden)go(v,false)});
+(function(){const A=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.App;if(A&&A.addListener)A.addListener("backButton",({canGoBack})=>{if(MDL.open||canGoBack)history.back();else if(cur!=="list"&&!$("app").hidden)go("list",false);else A.exitApp()})})();
+
+/* ---------- navegación ---------- */
+const R={list:renderList,cap:renderCap,cmp:renderCmp,docs:renderDocs,con:renderCon};
+function go(v,push=true){if(push&&v!==cur){try{history.pushState({v},"","#"+v)}catch(e){}}cur=v;
+ document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!="v-"+v);document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));
+ try{R[v]()}catch(e){console.error(e);toast("No se pudo mostrar esta pantalla")}scrollTo(0,0)}
+$("nav").onclick=e=>{const b=e.target.closest("button");if(b)go(b.dataset.v)};
+function enter(){$("act").hidden=true;$("app").hidden=false;if(!DB.cur)DB.cur=cc().id;save();try{history.replaceState({v:"list"},"","#list")}catch(e){}cur="";go("list",false)}
+
+function fillQY(sq,sy,q,y){sq.innerHTML=QN.map((n,i)=>`<option value="${i+1}"${i+1==q?" selected":""}>${n} Cuatrimestre</option>`).join("");sy.innerHTML=Array.from({length:14},(_,i)=>2024+i).map(a=>`<option${a==y?" selected":""}>${a}</option>`).join("")}
+function stg(el,k,fn){el.innerHTML=[1,2,3].map(i=>`<button class="e${i}${i==k?" on":""}" data-k="${i}">Etapa ${i}</button>`).join("");el.onclick=e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.k)}}
+const kv=(c,i)=>{const a=[1,2,3].map(k=>c.d[k][i]).filter(cnt).map(avg);return a.length?f(sum(a)/a.length):"—"};
+
+/* ---------- lista de cuatrimestres ---------- */
+function renderList(){const la=DB.list[DB.list.length-1],nq=la.q<3?la.q+1:1,ny=Math.min(2037,la.q<3?la.y:la.y+1);fillQY($("nq"),$("ny"),nq,ny);let yr=0;
+ $("lst").innerHTML=DB.list.slice().reverse().map(c=>{const h=c.y!=yr?`<div class="yr">${(yr=c.y)}</div>`:"";
+ return h+`<div class="card"><div class="cq">${esc(c.name)}</div><small>Pastor: ${esc(c.pastor)||"—"} · Presbiterio: ${esc(c.pres)||"—"} · Distrito: ${esc(c.dist)||"—"} · Iglesia: ${esc(c.col)||"—"}</small><br><small>${c.mod?"Guardado: "+fmt(c.mod):"Sin cambios todavía"}</small>
+ <div class="chips">${[["Miembros",0],["Amigos alcance",6],["Hermanos a la iglesia",11],["Amigos a la iglesia",12],["Ofrendas alcance",10]].map(([n,i])=>`<span>${n}: <b>${kv(c,i)}</b></span>`).join("")}</div>
+ <div class="row"><button class="pri" data-a="open" data-id="${c.id}">Abrir</button><button class="sec2" data-a="pdf" data-id="${c.id}">PDF</button><button class="sec2" data-a="del" data-id="${c.id}">Eliminar</button></div></div>`}).join("")}
+$("lst").onclick=e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.id,c=DB.list.find(x=>x.id==id),a=b.dataset.a;
+ if(a=="open"){DB.cur=id;save();go("cap")}else if(a=="pdf")evalPV(c,0);
+ else if(a=="del"){if(b.dataset.ok){DB.list=DB.list.filter(x=>x.id!=id);if(DB.cur==id)DB.cur=null;if(!DB.list.length)DB.list=[mkc(1,Math.min(2037,Math.max(2024,new Date().getFullYear())))];save(false,true);renderList()}else{b.dataset.ok=1;b.textContent="¿Seguro? Toca otra vez";setTimeout(()=>{b.dataset.ok="";b.textContent="Eliminar"},3000)}}};
+$("add").onclick=()=>{const q=+$("nq").value,y=+$("ny").value;if(DB.list.some(c=>c.q==q&&c.y==y))return toast("Ese cuatrimestre ya está guardado");const c=mkc(q,y);c.mod=Date.now();DB.list.push(c);norm();DB.cur=c.id;save(false,true);go("cap")};
+
+/* ---------- captura ---------- */
+function renderCap(){const c=cc();$("cban").textContent=c.name;$("cmod").textContent=c.mod?"Guardado: "+fmt(c.mod):"Cuatrimestre nuevo";fillQY($("mq"),$("my"),c.q,c.y);
+ $("csel").innerHTML=DB.list.map(x=>`<option value="${x.id}"${x.id==c.id?" selected":""}>${esc(x.name)}</option>`).join("");
+ document.querySelectorAll("[data-m]").forEach(i=>i.value=c[i.dataset.m]||"");stg($("stg"),st,k=>{st=k;renderCap()});$("tw").className="tw e"+st;
+ const n=NW[st];let h='<table><thead><tr><th>Concepto</th>'+Array.from({length:n},(_,i)=>`<th>Sem. ${i+1}</th>`).join("")+'<th>Total</th><th>Prom.</th></tr></thead><tbody>',last=-1;
+ ROWS.forEach((r,i)=>{if(r.s!=last){last=r.s;h+=`<tr class="sec"><td colspan="${n+3}">${SEC[r.s][0]}</td></tr>`}const a=c.d[st][i];
+ h+=`<tr><th>${r.l}</th>`+a.map((v,w)=>`<td><input type="number" inputmode="decimal" step="any" data-r="${i}" data-w="${w}" value="${v??""}"></td>`).join("")+`<td class="t" id="t${i}">${f(sum(a))}</td><td class="t" id="p${i}">${f(avg(a))}</td></tr>`});
+ $("tw").innerHTML=h+"</tbody></table>"}
+function chQY(){const c=cc(),q=+$("mq").value,y=+$("my").value;if(DB.list.some(x=>x!==c&&x.q==q&&x.y==y)){toast("Ese cuatrimestre ya está guardado");return renderCap()}c.q=q;c.y=y;norm();save(true);renderCap()}
+$("mq").onchange=$("my").onchange=chQY;
+$("csel").onchange=e=>{DB.cur=e.target.value;save();renderCap()};
+const stamp=()=>{const c=cc();$("cmod").textContent="Guardado: "+fmt(c.mod)};
+document.querySelectorAll("[data-m]").forEach(i=>i.oninput=()=>{const c=cc();c[i.dataset.m]=i.value;save(true);stamp()});
+$("tw").oninput=e=>{const i=e.target,r=+i.dataset.r,w=+i.dataset.w,a=cc().d[st][r],v=parseFloat(i.value);a[w]=isNaN(v)?null:v;$("t"+r).textContent=f(sum(a));$("p"+r).textContent=f(avg(a));save(true);stamp()};
+
+/* ---------- comparar ---------- */
+function chart(cv,sec,A,B,k){const ix=ROWS.map((r,i)=>i).filter(i=>ROWS[i].s==sec),W=800,rh=92,H=100+ix.length*rh;cv.width=W;cv.height=H;const g=cv.getContext("2d");
+ g.fillStyle="#fff";g.fillRect(0,0,W,H);g.fillStyle="#0b1f4b";g.font="bold 28px sans-serif";g.fillText(SEC[sec][0]+" · Etapa "+k+" (prom. semanal)",20,40);
+ g.font="22px sans-serif";g.fillStyle="#9aa7bd";g.fillRect(20,56,18,18);g.fillStyle="#0b1f4b";g.fillText(A.name,46,73);g.fillStyle=COL[k][0];g.fillRect(W/2,56,18,18);g.fillStyle="#0b1f4b";g.fillText(B.name,W/2+26,73);
+ const mx=Math.max(1,...ix.map(i=>Math.max(avg(A.d[k][i]),avg(B.d[k][i]))));
+ ix.forEach((i,j)=>{const y=100+j*rh;g.fillStyle="#0b1f4b";g.font="22px sans-serif";g.fillText(ROWS[i].l,20,y+22);
+ [[avg(A.d[k][i]),"#9aa7bd",0],[avg(B.d[k][i]),COL[k][0],1]].forEach(([v,c,o])=>{const w=Math.max(2,(W-170)*v/mx);g.fillStyle=c;g.fillRect(20,y+30+o*27,w,22);g.fillStyle="#0b1f4b";g.font="bold 20px sans-serif";g.fillText(f(v),w+28,y+48+o*27)})})}
+const CI=new Map();
+function cimg(A,B,sec,k){const key=[A.id,A.mod,B.id,B.mod,sec,k].join("|");if(!CI.has(key)){if(CI.size>80)CI.clear();const cv=document.createElement("canvas");chart(cv,sec,A,B,k);CI.set(key,{u:cv.toDataURL("image/png"),w:cv.width,h:cv.height})}return CI.get(key)}
+function renderCmp(){const L=DB.list,ok=L.length>1;$("cbox").hidden=!ok;$("cmsg").hidden=ok;$("cwrap").hidden=!ok;if(!ok)return;
+ if(!L.find(x=>x.id==cb))cb=L[L.length-1].id;if(!L.find(x=>x.id==ca)||ca==cb)ca=(L[L.findIndex(x=>x.id==cb)-1]||L[0]).id;
+ const o=id=>L.map(x=>`<option value="${x.id}"${x.id==id?" selected":""}>${esc(x.name)}</option>`).join("");$("ca").innerHTML=o(ca);$("cb").innerHTML=o(cb);
+ const si=+($("csec").value||0);$("csec").innerHTML=SEC.map((s,i)=>`<option value="${i}"${i==si?" selected":""}>${s[0]}</option>`).join("");stg($("cstg"),cst,k=>{cst=k;renderCmp()});
+ const A=L.find(x=>x.id==ca),B=L.find(x=>x.id==cb);chart($("cv"),si,A,B,cst);
+ $("ctab").innerHTML=`<thead><tr><th>Concepto</th><th>Ant.</th><th>Act.</th><th>Dif.</th></tr></thead><tbody>`+ROWS.map((r,i)=>r.s==si?[r.l,f(avg(A.d[cst][i])),f(avg(B.d[cst][i]))]:null).filter(Boolean).map(([l,a,b])=>{const d=f(b-a);return`<tr><th>${l}</th><td>${a}</td><td>${b}</td><td class="${d>0?"up":d<0?"dn":""}">${d>0?"▲ +":d<0?"▼ ":""}${d}</td></tr>`}).join("")+"</tbody>"}
+$("ca").onchange=e=>{ca=e.target.value;renderCmp()};$("cb").onchange=e=>{cb=e.target.value;renderCmp()};$("csec").onchange=renderCmp;
+
+/* ---------- entrega de archivos + registro con fecha y hora ---------- */
+async function deliver(name,blob){
+ if(NAT()){try{const P=Capacitor.Plugins,b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(",")[1]);fr.readAsDataURL(blob)});
+  const w=await P.Filesystem.writeFile({path:name,data:b64,directory:"CACHE"});await P.Share.share({title:name,url:w.uri,dialogTitle:"Guardar o compartir"})}catch(e){if(!/cancel/i.test(String(e&&(e.message||e))))toast("No se pudo compartir el archivo")}return}
+ const file=new File([blob],name,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});return}catch(e){if(e&&e.name=="AbortError")return}}
+ const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000)}
+async function dl(name,blob,type,ts){
+ try{await idb.put("docs",{id:"d"+ts+Math.random().toString(36).slice(2,6),name,type,ts,size:blob.size,blob});const all=(await idb.all("docs")).sort((a,b)=>b.ts-a.ts);for(const d of all.slice(80))await idb.del("docs",d.id)}catch(e){}
+ await deliver(name,blob)}
+
+/* ---------- PDF ---------- */
+let LOGOD=null,LOGOR=1;
+(function(){const i=new Image();i.onload=()=>{try{const c=document.createElement("canvas"),s=256;c.width=s;c.height=Math.round(s*i.naturalHeight/i.naturalWidth);c.getContext("2d").drawImage(i,0,0,c.width,c.height);LOGOD=c.toDataURL("image/png");LOGOR=c.width/c.height}catch(e){}};i.src="assets/icon.png"})();
+function head(doc,sub,ts){let x=36;if(LOGOD){const h=40,w=h*LOGOR;try{doc.addImage(LOGOD,"PNG",36,20,w,h);x=36+w+10}catch(e){}}
+ doc.setTextColor(11,31,75);doc.setFont("helvetica","bold");doc.setFontSize(16);doc.text("ODOS · Evaluación del Proceso",x,36);doc.setFont("helvetica","normal");doc.setFontSize(10);doc.text(sub,x,50);doc.setFontSize(8.5);doc.setTextColor(93,107,136);doc.text("Generado: "+fmt(ts),x,63)}
+function foot(doc){const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(7.5);doc.setTextColor(93,107,136);doc.text(`ODOS · App por: Oscar Roberto Osorio Garcia · ${MAIL} · WhatsApp ${WAT} · Pág. ${i}/${n}`,36,782)}}
+const stName=ks=>ks.length>1?"Etapas_1-2-3":"Etapa"+ks[0];
+function evalPDF(c,ks,ts){const doc=new jspdf.jsPDF({unit:"pt",format:"letter"});
+ ks.forEach((k,x)=>{if(x)doc.addPage();head(doc,c.name+" · Etapa "+k,ts);doc.setFontSize(8.5);doc.setTextColor(11,31,75);doc.text(`Pastor: ${c.pastor}  ·  Presbiterio: ${c.pres}  ·  Distrito: ${c.dist}  ·  Iglesia: ${c.col}`,36,82);
+ const n=NW[k],body=[];let last=-1;ROWS.forEach((r,i)=>{if(r.s!=last){last=r.s;body.push([{content:SEC[r.s][0],colSpan:n+3,styles:{fillColor:COL[k][1],fontStyle:"bold"}}])}const a=c.d[k][i];body.push([r.l,...a.map(v=>v??""),f(sum(a)),f(avg(a))])});
+ doc.autoTable({startY:90,head:[["Concepto",...Array.from({length:n},(_,i)=>"Sem "+(i+1)),"Total","Prom."]],body,theme:"grid",styles:{fontSize:7.5,cellPadding:1.5,lineColor:[210,216,230],lineWidth:.4,textColor:[11,31,75],halign:"center"},headStyles:{fillColor:COL[k][0],textColor:[11,31,75]},columnStyles:{0:{cellWidth:165,halign:"left"}},margin:{left:36,right:36}})});
+ foot(doc);return doc.output("blob")}
+function cmpPDF(A,B,ks,ts){const doc=new jspdf.jsPDF({unit:"pt",format:"letter"});
+ ks.forEach((k,x)=>{if(x)doc.addPage();head(doc,`Comparativo Etapa ${k}: ${A.name} vs ${B.name}`,ts);let y=74;
+ SEC.forEach((s,i)=>{const im=cimg(A,B,i,k),w=420,h=w*im.h/im.w;if(y+h>765){doc.addPage();y=36}doc.addImage(im.u,"PNG",96,y,w,h,undefined,"FAST");y+=h+6})});
+ foot(doc);return doc.output("blob")}
+function tbl(c,k){const n=NW[k];let h=`<table><thead><tr><th>Concepto</th>${Array.from({length:n},(_,i)=>`<th>S${i+1}</th>`).join("")}<th>Total</th><th>Prom.</th></tr></thead><tbody>`,last=-1;
+ ROWS.forEach((r,i)=>{if(r.s!=last){last=r.s;h+=`<tr class="sec"><td colspan="${n+3}">${SEC[r.s][0]}</td></tr>`}const a=c.d[k][i];h+=`<tr><th>${esc(r.l)}</th>${a.map(v=>`<td>${v??""}</td>`).join("")}<td class="t">${f(sum(a))}</td><td class="t">${f(avg(a))}</td></tr>`});return h+"</tbody></table>"}
+
+/* ---------- vista previa antes de descargar (por etapa o todas) ---------- */
+function openPV(o){let sel=o.def;
+ const body=()=>{const ks=sel?[sel]:[1,2,3];return `<div class="stg" id="pst">${[1,2,3,0].map(i=>`<button class="e${i}${i==sel?" on":""}" data-k="${i}">${i?"Etapa "+i:"Todas"}</button>`).join("")}</div><div class="pvn">Vista previa. El PDF se guardará con el día, la fecha y la hora de la descarga.</div><div class="pv">${o.html(ks)}</div>`};
+ showM(o.title,body(),[["Descargar PDF","pri",async()=>{const ts=Date.now(),ks=sel?[sel]:[1,2,3];try{const blob=await o.make(ks,ts);await dl(o.fname(ks,ts),blob,"PDF",ts);toast("Guardado el "+fmt(ts));closeM()}catch(e){console.error(e);toast("No se pudo generar el PDF")}}],["Cerrar","sec2",closeM]]);
+ $("mb").onclick=e=>{const b=e.target.closest("#pst button");if(b){sel=+b.dataset.k;const sc=$("mb").scrollTop;$("mb").innerHTML=body();$("mb").scrollTop=sc}}}
+function evalPV(c,def){openPV({title:"Vista previa · "+c.name,def,
+ html:ks=>`<div class="pvh"><img src="assets/icon.png" alt=""><div><b>ODOS · Evaluación del Proceso</b><br>${esc(c.name)}<br><small>Generado: ${fmt(Date.now())}</small></div></div><small>Pastor: ${esc(c.pastor)} · Presbiterio: ${esc(c.pres)} · Distrito: ${esc(c.dist)} · Iglesia: ${esc(c.col)}</small>`+ks.map(k=>`<h4 class="e${k}">Etapa ${k}</h4><div class="tw e${k}">${tbl(c,k)}</div>`).join(""),
+ make:(ks,ts)=>evalPDF(c,ks,ts),fname:(ks,ts)=>`ODOS_Evaluacion_${slug(c.name)}_${stName(ks)}_${fs(ts)}.pdf`})}
+$("pdfc").onclick=()=>evalPV(cc(),st);
+$("pdfk").onclick=()=>{const A=DB.list.find(x=>x.id==ca),B=DB.list.find(x=>x.id==cb);if(!A||!B)return;openPV({title:"Vista previa · Comparativo",def:cst,
+ html:ks=>`<div class="pvh"><img src="assets/icon.png" alt=""><div><b>ODOS · Comparativo</b><br>${esc(A.name)} vs ${esc(B.name)}<br><small>Generado: ${fmt(Date.now())}</small></div></div>`+ks.map(k=>`<h4 class="e${k}">Etapa ${k}</h4>`+SEC.map((s,i)=>`<img class="cim" alt="${esc(s[0])}" src="${cimg(A,B,i,k).u}">`).join("")).join(""),
+ make:(ks,ts)=>cmpPDF(A,B,ks,ts),fname:(ks,ts)=>`ODOS_Comparativo_${slug(A.name)}_vs_${slug(B.name)}_${stName(ks)}_${fs(ts)}.pdf`})};
+
+/* ---------- descargas y respaldo ---------- */
+async function renderDocs(){let l=[];try{l=(await idb.all("docs")).sort((a,b)=>b.ts-a.ts)}catch(e){}
+ $("dlist").innerHTML=l.length?l.map(d=>`<div class="doc"><div><b>${esc(d.name)}</b><br><small><span class="bdg">${esc(d.type)}</span> ${fmt(d.ts)} · ${Math.max(1,Math.round(d.size/1024))} KB</small></div><div><button class="sec2" data-a="sh" data-id="${d.id}">Descargar</button> <button class="sec2" data-a="rm" data-id="${d.id}">Eliminar</button></div></div>`).join(""):'<p class="mu"><small>Aún no hay documentos. Los PDF y respaldos que descargues aparecerán aquí.</small></p>'}
+$("dlist").onclick=async e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.id;try{if(b.dataset.a=="sh"){const d=await idb.get("docs",id);if(d)await deliver(d.name,d.blob)}else{await idb.del("docs",id);renderDocs()}}catch(x){toast("No se pudo abrir el documento")}};
+$("bx").onclick=async()=>{const ts=Date.now();save(false,true);await dl("ODOS_Respaldo_"+fs(ts)+".json",new Blob([JSON.stringify({app:"ODOS",ts,list:DB.list})],{type:"application/json"}),"Respaldo",ts);toast("Respaldo guardado el "+fmt(ts));renderDocs()};
+$("bi").onclick=()=>$("bf").click();
+$("bf").onchange=async e=>{try{const j=parseDB(await e.target.files[0].text());if(!j)throw 0;toast("Respaldo restaurado ("+merge(j)+" cuatrimestres)");renderDocs()}catch(x){toast("Archivo no válido")}e.target.value=""};
+$("ba").onclick=()=>{const j=parseDB(lget(KB));if(!j)return toast("Aún no hay copia automática");toast("Copia restaurada ("+merge(j)+" cuatrimestres)")};
+
+/* ---------- contacto y solicitud de código ---------- */
+function renderCon(){const a=(function(){try{return JSON.parse(lget("odos_act"))}catch(e){return null}})();$("ainfo").innerHTML=a?`App activada de forma permanente en este dispositivo.<br>Activada: ${fmt(a.ts)}<br>ID del dispositivo: <b>${esc(a.dev||devId())}</b>`:"Sin activación."}
+const mensaje=(t,n,m)=>`ODOS · ${t}\nNombre / iglesia: ${n}\nDispositivo: ${devId()}\n\n${m}`;
+$("cw").onclick=()=>{const m=$("cm").value.trim();if(!m)return toast("Escribe un mensaje");if($("ct").value=="Solicitar nuevo código")return reqCode();openExt(waURL(mensaje($("ct").value,$("cn").value,m)))};
+$("cs").onclick=()=>{const m=$("cm").value.trim();if(!m)return toast("Escribe un mensaje");openExt(mailURL("ODOS - "+$("ct").value,mensaje($("ct").value,$("cn").value,m)))};
+function reqCode(){showM("Solicitar nuevo código",`<p>ODOS se sigue desarrollando gracias a quienes la usan. Al solicitar un nuevo código puedes hacer una <b>aportación voluntaria</b> para continuar desarrollando la app.</p><p class="mu"><small>Es opcional: la cantidad y la forma de aportar la acuerdas directamente por WhatsApp o correo.</small></p><input id="rqn" placeholder="Tu nombre / iglesia / distrito">`,
+ [["Solicitar por WhatsApp","wa",()=>openExt(waURL(mensaje("Solicitud de nuevo código",$("rqn").value,"Hola, quiero solicitar un nuevo código de activación de ODOS.")))],["Solicitar por correo","pri",()=>openExt(mailURL("ODOS - Solicitud de nuevo código",mensaje("Solicitud de nuevo código",$("rqn").value,"Hola, quiero solicitar un nuevo código de activación de ODOS.")))],["Ahora no","sec2",closeM]])}
+$("req").onclick=reqCode;$("nc").onclick=reqCode;
+
+/* ---------- arranque ---------- */
+window.addEventListener("error",e=>{console.error(e.error||e.message)});
+(async function(){
+ DB=parseDB(lget(K))||parseDB(lget(KB));
+ if(!DB){try{DB=parseDB(await idb.get("meta","db"))}catch(e){}}
+ if(!DB){const n=new Date();DB={list:[mkc(Math.floor(n.getMonth()/4)+1,Math.min(2037,Math.max(2024,n.getFullYear())))]}}
+ norm();
+ const a=await readAct();
+ if(a){try{enter()}catch(e){console.error(e);toast("Error al abrir. Tus datos están a salvo.");$("app").hidden=false}}
+ else{$("act").hidden=false}
+})();
+</script>
+</body></html>
